@@ -127,3 +127,78 @@ footer {
         font-size: 24px;
     }
 }
+
+/* ZONE DE QUESTIONS */
+
+#quiz-area {
+    margin-top: 30px;
+}
+
+#quiz-area h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+#quiz-area p {
+    margin: 15px 0;
+}
+
+/* CHRONOMETRE */
+
+#timer {
+    color: #dc2626;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* REPONSES */
+
+#answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.answer-button {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 18px;
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.answer-button:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* BOUTON REJOUER */
+
+#restart-button {
+    background: #2563eb;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#restart-button:hover {
+    background: #1d4ed8;
+}
+
+/* AFFICHAGE SUR TELEPHONE */
+
+@media (max-width: 600px) {
+    #answers {
+        grid-template-columns: 1fr;
+    }
+
+    #quiz-area h3 {
+        font-size: 20px;
+    }
+}
