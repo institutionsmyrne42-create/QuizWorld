@@ -597,6 +597,13 @@ const categoryNames = {
 let currentLanguage = "fr";
 let selectedCategory = "general";
 let selectedDifficulty = "easy";
+
+const difficultyPoints = {
+    easy: 10,
+    medium: 20,
+    hard: 30
+};
+let selectedDifficulty = "easy";
 const difficultyPoints = {
     easy: 10,
     medium: 20,
@@ -873,10 +880,35 @@ function showResults() {
    ÉVÉNEMENTS
 ========================================== */
 
+
+/* ==========================================
+   ÉVÉNEMENTS
+========================================== */
+
 languageSelect.addEventListener("change", updateLanguage);
 
+// Sélection du niveau de difficulté
+document.querySelectorAll(".difficulty-list button").forEach(button => {
+    button.addEventListener("click", () => {
+
+        selectedDifficulty = button.dataset.difficulty;
+
+        document.querySelectorAll(".difficulty-list button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        categoriesSection.style.display = "block";
+    });
+});
+
+// Sélection de la catégorie
 document.querySelectorAll(".category-list button").forEach(button => {
     button.addEventListener("click", () => {
+
+        if (!selectedDifficulty) return;
+
         startQuiz(button.dataset.category);
     });
 });
@@ -885,4 +917,5 @@ document.querySelectorAll(".category-list button").forEach(button => {
    INITIALISATION
 ========================================== */
 
+categoriesSection.style.display = "none";
 updateLanguage();
