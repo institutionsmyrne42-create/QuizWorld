@@ -441,7 +441,8 @@ function updateLanguage() {
     });
 }
 
-function startQuiz() {
+function startQuiz(category = selectedCategory) {
+    selectedCategory = category;
     currentQuestion = 0;
     score = 0;
 
@@ -531,3 +532,20 @@ languageSelect.addEventListener("change", updateLanguage);
 startButton.addEventListener("click", startQuiz);
 
 updateLanguage();
+
+const categoryButtons = document.querySelectorAll(".category-list button");
+
+const categoryKeys = [
+    "geography",
+    "science",
+    "history",
+    "technology",
+    "arts",
+    "general"
+];
+
+categoryButtons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+        startQuiz(categoryKeys[index]);
+    });
+});
