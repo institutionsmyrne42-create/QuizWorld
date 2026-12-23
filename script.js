@@ -596,6 +596,12 @@ const categoryNames = {
 
 let currentLanguage = "fr";
 let selectedCategory = "general";
+let selectedDifficulty = "easy";
+const difficultyPoints = {
+    easy: 10,
+    medium: 20,
+    hard: 30
+};
 let currentQuestion = 0;
 let score = 0;
 let timer = null;
@@ -677,6 +683,7 @@ function startQuiz(category) {
 
     welcomeSection.style.display = "none";
     categoriesSection.style.display = "none";
+    document.getElementById("difficulty-selection").style.display = "none";
     quizArea.style.display = "block";
 
     showQuestion();
