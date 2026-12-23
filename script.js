@@ -596,7 +596,7 @@ const categoryNames = {
 
 let currentLanguage = "fr";
 let selectedCategory = "general";
-let selectedDifficulty = "easy";
+let selectedDifficulty = null;;
 
 const difficultyPoints = {
     easy: 10,
@@ -785,6 +785,8 @@ function startTimer() {
 ========================================== */
 
 function checkAnswer(selectedIndex) {
+  
+function checkAnswer(selectedIndex) {
     if (answerLocked) return;
 
     answerLocked = true;
@@ -810,8 +812,12 @@ function checkAnswer(selectedIndex) {
     const feedback = document.getElementById("feedback");
 
     if (selectedIndex === correctIndex) {
-        score += 10;
-        feedback.textContent = `${t("correct")} +10 ${t("points")}`;
+        const earnedPoints = difficultyPoints[selectedDifficulty];
+
+        score += earnedPoints;
+
+        feedback.textContent =
+            `${t("correct")} +${earnedPoints} ${t("points")}`;
     } else {
         feedback.textContent = t("incorrect");
     }
