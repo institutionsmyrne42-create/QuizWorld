@@ -4,58 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>QuizWorld - Teste tes connaissances</title>
-
-    <meta name="description" content="Bienvenue sur QuizWorld, le jeu international de culture générale.">
-
+    <meta name="description" content="QuizWorld - Teste tes connaissances avec des quiz dans six langues.">
+    <title>QuizWorld - Jeu de quiz international</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
+    <header class="header">
         <h1>🌍 QuizWorld</h1>
-        <p>Le monde du savoir commence ici !</p>
+        <p>Le monde de la connaissance à portée de main !</p>
 
-        <select id="language">
-            <option value="fr">Français</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="pt">Português</option>
-            <option value="ar">العربية</option>
-            <option value="zh">中文</option>
-        </select>
+        <div class="language-container">
+            <label for="language">Choisir une langue :</label>
+            <select id="language">
+                <option value="fr">🇫🇷 Français</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="pt">🇵🇹 Português</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
+        </div>
     </header>
 
-    <main>
+    <main class="container">
+
         <section class="welcome">
             <h2>Bienvenue sur QuizWorld !</h2>
-
             <p>
-                Teste tes connaissances, relève des défis
-                et découvre le monde grâce aux quiz.
+                Teste tes connaissances, découvre de nouvelles choses
+                et relève des défis dans différentes catégories.
             </p>
-
-            <button id="start-button">Commencer à jouer</button>
+            <p>Es-tu prêt à jouer ?</p>
         </section>
 
         <section class="categories">
-            <h2>Choisis ta catégorie</h2>
+            <h2>Choisis une catégorie</h2>
 
             <div class="category-list">
-                <button>🌍 Géographie</button>
-                <button>🔬 Sciences</button>
-                <button>📚 Histoire</button>
-                <button>💻 Technologie</button>
-                <button>🎨 Arts et culture</button>
-                <button>🧠 Culture générale</button>
+                <button type="button" data-category="geography">🌍 Géographie</button>
+                <button type="button" data-category="science">🔬 Sciences</button>
+                <button type="button" data-category="history">📜 Histoire</button>
+                <button type="button" data-category="technology">💻 Technologie</button>
+                <button type="button" data-category="arts">🎨 Arts et culture</button>
+                <button type="button" data-category="general">🧠 Culture générale</button>
             </div>
         </section>
+
+        <section id="quiz-area" aria-live="polite"></section>
+
     </main>
 
-    <footer>
-        <p>© 2026 QuizWorld - Tous droits réservés.</p>
+    <footer class="footer">
+        <p>© 2026 QuizWorld - Apprendre en s'amusant !</p>
     </footer>
 
     <script src="script.js"></script>
