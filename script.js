@@ -603,12 +603,7 @@ const difficultyPoints = {
     medium: 20,
     hard: 30
 };
-let selectedDifficulty = null;;
-const difficultyPoints = {
-    easy: 10,
-    medium: 20,
-    hard: 30
-};
+
 let currentQuestion = 0;
 let score = 0;
 let timer = null;
