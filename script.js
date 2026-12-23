@@ -278,7 +278,123 @@ const questionTranslations = {
     ]
 };
 
+const categoryQuestions = {
+    geography: [
+        {
+            question: "Quelle est la capitale du Japon ?",
+            answers: ["Pékin", "Tokyo", "Séoul", "Bangkok"],
+            correct: 1
+        },
+        {
+            question: "Quel est le plus grand océan du monde ?",
+            answers: ["Atlantique", "Indien", "Pacifique", "Arctique"],
+            correct: 2
+        },
+        {
+            question: "Dans quel continent se trouve le Kenya ?",
+            answers: ["Asie", "Afrique", "Europe", "Amérique"],
+            correct: 1
+        }
+    ],
+
+    science: [
+        {
+            question: "Quelle planète est surnommée la planète rouge ?",
+            answers: ["Mars", "Jupiter", "Vénus", "Saturne"],
+            correct: 0
+        },
+        {
+            question: "Quel organe pompe le sang ?",
+            answers: ["Poumon", "Cerveau", "Cœur", "Foie"],
+            correct: 2
+        },
+        {
+            question: "Quel gaz les plantes absorbent-elles principalement ?",
+            answers: ["Oxygène", "Dioxyde de carbone", "Azote", "Hydrogène"],
+            correct: 1
+        }
+    ],
+
+    history: [
+        {
+            question: "En quelle année a commencé la Révolution française ?",
+            answers: ["1789", "1815", "1914", "1776"],
+            correct: 0
+        },
+        {
+            question: "Qui fut le premier empereur romain ?",
+            answers: ["Jules César", "Auguste", "Néron", "Trajan"],
+            correct: 1
+        },
+        {
+            question: "Quelle civilisation a construit les pyramides de Gizeh ?",
+            answers: ["Grecs", "Romains", "Égyptiens", "Mayas"],
+            correct: 2
+        }
+    ],
+
+    technology: [
+        {
+            question: "Que signifie HTML ?",
+            answers: [
+                "HyperText Markup Language",
+                "High Technology Modern Language",
+                "Home Tool Markup Language",
+                "Hyper Transfer Machine Language"
+            ],
+            correct: 0
+        },
+        {
+            question: "Qui a fondé Microsoft avec Paul Allen ?",
+            answers: ["Steve Jobs", "Bill Gates", "Mark Zuckerberg", "Elon Musk"],
+            correct: 1
+        },
+        {
+            question: "Quel langage est utilisé pour rendre une page web interactive ?",
+            answers: ["JavaScript", "HTML uniquement", "SQL", "XML"],
+            correct: 0
+        }
+    ],
+
+    arts: [
+        {
+            question: "Qui a peint La Nuit étoilée ?",
+            answers: ["Van Gogh", "Picasso", "Monet", "Da Vinci"],
+            correct: 0
+        },
+        {
+            question: "Quel instrument possède généralement 88 touches ?",
+            answers: ["Guitare", "Piano", "Violon", "Flûte"],
+            correct: 1
+        },
+        {
+            question: "Dans quel pays est né Pablo Picasso ?",
+            answers: ["France", "Italie", "Espagne", "Portugal"],
+            correct: 2
+        }
+    ],
+
+    general: [
+        {
+            question: "Quelle est la capitale du Canada ?",
+            answers: ["Toronto", "Ottawa", "Montréal", "Vancouver"],
+            correct: 1
+        },
+        {
+            question: "Combien de continents compte-t-on généralement ?",
+            answers: ["5", "6", "7", "8"],
+            correct: 2
+        },
+        {
+            question: "Quel est le symbole chimique de l'eau ?",
+            answers: ["CO2", "O2", "H2O", "NaCl"],
+            correct: 2
+        }
+    ]
+};
+
 let currentLanguage = "fr";
+let selectedCategory = "general";
 let currentQuestion = 0;
 let score = 0;
 let timer;
@@ -289,10 +405,13 @@ const languageSelect = document.getElementById("language");
 const welcomeSection = document.querySelector(".welcome");
 const categoriesSection = document.querySelector(".categories");
 
+
 function getQuestions() {
-    return currentLanguage === "fr"
-        ? questionBank.fr
-        : questionTranslations[currentLanguage];
+    if (currentLanguage === "fr") {
+        return categoryQuestions[selectedCategory];
+    }
+
+    return questionTranslations[currentLanguage];
 }
 
 function updateLanguage() {
