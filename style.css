@@ -1,4 +1,8 @@
 
+/* =================================
+   QUIZWORLD - STYLE PRINCIPAL
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,198 +11,252 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: linear-gradient(135deg, #101b3d, #243b70);
+    color: #ffffff;
     min-height: 100vh;
+    line-height: 1.6;
 }
 
-header {
-    background: linear-gradient(135deg, #172554, #2563eb);
-    color: white;
+/* EN-TÊTE */
+
+.header {
     text-align: center;
     padding: 35px 20px;
+    background: #101a35;
+    border-bottom: 3px solid #f5c542;
 }
 
-header h1 {
-    font-size: 42px;
-    margin-bottom: 12px;
+.header h1 {
+    font-size: 2.7rem;
+    color: #f5c542;
+    margin-bottom: 8px;
 }
 
-header p {
-    font-size: 17px;
+.header p {
+    color: #dce5ff;
     margin-bottom: 20px;
 }
 
-select {
-    padding: 10px 15px;
+.language-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.language-container select {
+    padding: 10px 14px;
     border-radius: 8px;
     border: none;
-    font-size: 15px;
+    font-size: 1rem;
     cursor: pointer;
 }
 
-main {
-    max-width: 1000px;
+/* CONTENU PRINCIPAL */
+
+.container {
+    width: 90%;
+    max-width: 950px;
     margin: 35px auto;
-    padding: 20px;
 }
 
+/* ACCUEIL */
+
 .welcome {
-    background: white;
     text-align: center;
-    padding: 45px 20px;
+    padding: 30px 20px;
+    background: #ffffff;
+    color: #172447;
     border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    margin-bottom: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
 }
 
 .welcome h2 {
-    font-size: 30px;
+    color: #1c3d80;
+    font-size: 1.8rem;
     margin-bottom: 15px;
 }
 
 .welcome p {
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 25px;
+    margin-bottom: 10px;
 }
 
-button {
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    transition: 0.3s;
-}
+/* CATÉGORIES */
 
-#start-button {
-    background: #2563eb;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-#start-button:hover {
-    background: #1d4ed8;
-    transform: translateY(-2px);
+.categories {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
 .categories h2 {
-    text-align: center;
-    margin-bottom: 25px;
+    color: #f5c542;
+    margin-bottom: 20px;
+    font-size: 1.7rem;
 }
 
 .category-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 15px;
 }
 
 .category-list button {
-    background: white;
-    padding: 25px 10px;
+    padding: 18px 12px;
+    border: none;
     border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    background: #ffffff;
+    color: #172447;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 .category-list button:hover {
-    background: #dbeafe;
-    transform: translateY(-3px);
+    background: #f5c542;
+    transform: translateY(-4px);
 }
 
-footer {
-    background: #172554;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 50px;
-}
-
-@media (max-width: 650px) {
-    header h1 {
-        font-size: 32px;
-    }
-
-    .category-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .welcome h2 {
-        font-size: 24px;
-    }
-}
-
-/* ZONE DE QUESTIONS */
+/* ZONE DU QUIZ */
 
 #quiz-area {
-    margin-top: 30px;
+    background: #ffffff;
+    color: #172447;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
 }
 
-#quiz-area h3 {
-    font-size: 24px;
-    margin-bottom: 20px;
-    line-height: 1.5;
+#quiz-area:empty {
+    display: none;
+}
+
+#quiz-area h2 {
+    color: #1c3d80;
+    margin-bottom: 15px;
 }
 
 #quiz-area p {
-    margin: 15px 0;
+    margin-bottom: 12px;
 }
 
-/* CHRONOMETRE */
+/* CHRONOMÈTRE ET SCORE */
+
+#timer,
+#score {
+    font-weight: bold;
+    margin: 10px 0;
+}
 
 #timer {
-    color: #dc2626;
-    font-size: 24px;
-    font-weight: bold;
+    color: #d33a3a;
 }
 
-/* REPONSES */
+#score {
+    color: #1c3d80;
+}
+
+/* RÉPONSES */
 
 #answers {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 25px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
 }
 
 .answer-button {
-    background: #eff6ff;
-    color: #1e40af;
-    padding: 18px;
-    border: 2px solid #bfdbfe;
-    border-radius: 12px;
-    font-weight: bold;
+    padding: 14px;
+    border: 2px solid #1c3d80;
+    border-radius: 9px;
+    background: #f0f3fa;
+    color: #172447;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.answer-button:hover {
-    background: #2563eb;
-    color: white;
-    transform: translateY(-3px);
+.answer-button:hover:not(:disabled) {
+    background: #1c3d80;
+    color: #ffffff;
 }
 
-/* BOUTON REJOUER */
+.answer-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
 
+/* BOUTONS GÉNÉRAUX */
+
+#start-button,
 #restart-button {
-    background: #2563eb;
-    color: white;
-    padding: 14px 30px;
-    border-radius: 10px;
-    margin-top: 20px;
+    padding: 13px 25px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #f5c542;
+    color: #172447;
+    font-size: 1rem;
     font-weight: bold;
+    cursor: pointer;
 }
 
+#start-button:hover,
 #restart-button:hover {
-    background: #1d4ed8;
+    background: #e8ae13;
 }
 
-/* AFFICHAGE SUR TELEPHONE */
+/* RÉSULTATS */
+
+.result-message {
+    text-align: center;
+    padding: 20px;
+}
+
+.result-message h2 {
+    color: #1c3d80;
+    margin-bottom: 15px;
+}
+
+/* PIED DE PAGE */
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    background: #101a35;
+    color: #dce5ff;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE : TABLETTES ET TÉLÉPHONES */
 
 @media (max-width: 600px) {
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+
     #answers {
         grid-template-columns: 1fr;
     }
 
-    #quiz-area h3 {
-        font-size: 20px;
+    #quiz-area {
+        padding: 18px;
+    }
+
+    .welcome h2 {
+        font-size: 1.5rem;
     }
 }
